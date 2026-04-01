@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>연애 스타일 테스트</title>
+<style>
+    body {
+        font-family: 'Arial';
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        width: 400px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        text-align: center;
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .question {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: none;
+        border-radius: 10px;
+        background: #ff6b81;
+        color: white;
+        cursor: pointer;
+        font-size: 15px;
+        transition: 0.2s;
+    }
+
+    .btn:hover {
+        background: #ff4757;
+    }
+
+    .result {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💖 연애 스타일 테스트</h1>
+    <div id="quiz"></div>
+    <div id="result" class="hidden"></div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "연인이 연락이 늦으면?",
+        a: [
+            { text: "걱정된다", type: "A" },
+            { text: "기다린다", type: "B" },
+            { text: "나도 신경 안 쓴다", type: "C" }
+        ]
+    },
+    {
+        q: "데이트 스타일은?",
+        a: [
+            { text: "항상 함께", type: "A" },
+            { text: "적당히 자주", type: "B" },
+            { text: "자유롭게", type: "C" }
+        ]
+    },
+    {
+        q: "연애에서 중요한 건?",
+        a: [
+            { text: "애정 표현", type: "A" },
+            { text: "균형", type: "B" },
+            { text: "개인 시간", type: "C" }
+        ]
+    },
+    {
+        q: "싸웠을 때?",
+        a: [
+            { text: "바로 풀고 싶다", type: "A" },
+            { text: "대화로 해결", type: "B" },
+            { text: "시간이 필요", type: "C" }
+        ]
+    },
+    {
+        q: "연애하면 나는?",
+        a: [
+            { text: "올인하는 스타일", type: "A" },
+            { text: "적당히 균형 잡힌", type: "B" },
+            { text: "자유로운 스타일", type: "C" }
+        ]
+    }
+];
+
+let current = 0;
+let score = { A: 0, B: 0, C: 0 };
+
+function showQuestion() {
+    const quiz = document.getElementById("quiz");
+    const q = questions[current];
+
+    quiz.innerHTML = `
+        <div class="question">${q.q}</div>
+        ${q.a.map(answer => 
+            `<button class="btn" onclick="selectAnswer('${answer.type}')">${answer.text}</button>`
+        ).join("")}
+    `;
+}
+
+function selectAnswer(type) {
+    score[type]++;
+    current++;
+
+    if (current < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+}
+
+function showResult() {
+    const resultDiv = document.getElementById("result");
+    const quizDiv = document.getElementById("quiz");
+
+    quizDiv.classList.add("hidden");
+    resultDiv.classList.remove("hidden");
+
+    let resultType = Object.keys(score).reduce((a, b) => score[a] > score[b] ? a : b);
+
+    let resultText = "";
+    let matchText = "";
+
+    if (resultType === "A") {
+        resultText = "🔥 당신은 '집착형 연애 스타일'";
+        matchText = "👉 추천 궁합: 여유롭고 안정적인 '균형형'";
+    } else if (resultType === "B") {
+        resultText = "💖 당신은 '균형형 연애 스타일'";
+        matchText = "👉 추천 궁합: 어떤 스타일과도 잘 맞음!";
+    } else {
+        resultText = "🌿 당신은 '자유로운 연애 스타일'";
+        matchText = "👉 추천 궁합: 집착하지 않는 '자유형 또는 균형형'";
+    }
+
+    resultDiv.innerHTML = `
+        <div class="result">${resultText}</div>
+        <p>${matchText}</p>
+        <button class="btn" onclick="restart()">다시하기</button>
+    `;
+}
+
+function restart() {
+    current = 0;
+    score = { A: 0, B: 0, C: 0 };
+    document.getElementById("quiz").classList.remove("hidden");
+    document.getElementById("result").classList.add("hidden");
+    showQuestion();
+}
+
+// 시작
+showQuestion();
+</script>
+
+</body>
+</html>
